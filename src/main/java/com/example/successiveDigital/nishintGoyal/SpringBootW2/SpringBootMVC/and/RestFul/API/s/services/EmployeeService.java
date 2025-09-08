@@ -25,6 +25,7 @@ public class EmployeeService {
 
     public EmployeeDto createEmployeeById(EmployeeDto employeeDto) {
       //  ModelMapper mapper=new ModelMapper(); model mapper barr barr nahi banege iski bean banalengw takki barr barr new ke sath nahi banan pade
+
         EmployeeEntity dtoToEntity=modelMapper.map(employeeDto,EmployeeEntity.class);
         EmployeeEntity saved=employeeRepository.save(dtoToEntity);
         return modelMapper.map(saved,EmployeeDto.class);

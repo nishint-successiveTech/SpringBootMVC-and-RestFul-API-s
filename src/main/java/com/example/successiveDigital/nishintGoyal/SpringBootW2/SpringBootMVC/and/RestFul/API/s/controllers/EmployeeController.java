@@ -1,6 +1,7 @@
 package com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.controllers;
 
 import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.dtos.EmployeeDto;
+import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.exceptions.ResourceNotFoundException;
 import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.services.EmployeeService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @RestController
@@ -33,7 +35,7 @@ public class EmployeeController {
         Optional<EmployeeDto> employeeById= employeeService.getEmployeeById(id);
 
       return employeeById.map(employeeDto -> ResponseEntity.ok(employeeDto))
-               .orElse(ResponseEntity.notFound().build());
+               .orElseThrow(()->new ResourceNotFoundException("Employee not found"));
     }
 
     @GetMapping(path="/all")
@@ -46,7 +48,6 @@ public class EmployeeController {
     public ResponseEntity<EmployeeDto> updateEmployeeById(@PathVariable Long id,@RequestBody EmployeeDto employeeDto){
         EmployeeDto employee= employeeService.updateEmployeeById(id,employeeDto);
         return ResponseEntity.ok(employee);
-
     }
 
     @DeleteMapping(path = "/delete/{id}")
