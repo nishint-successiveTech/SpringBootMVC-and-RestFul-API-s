@@ -2,15 +2,12 @@ package com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.an
 
 
 public class EmployeeDto {
-
-
     private Long id;
     private String name;
     private Integer age;
     private Boolean above18;
 
     public EmployeeDto(){
-
     }
 
     public EmployeeDto(Long id,String name, Integer age, Boolean above18) {
@@ -51,5 +48,4 @@ public class EmployeeDto {
     public void setAbove18(Boolean above18) {
         this.above18 = above18;
     }
-
 }

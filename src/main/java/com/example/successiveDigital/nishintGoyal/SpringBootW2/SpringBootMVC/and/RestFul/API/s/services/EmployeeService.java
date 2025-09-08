@@ -4,8 +4,11 @@ import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and
 import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.repositories.EmployeeRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.util.ReflectionUtils;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 @Service
@@ -59,5 +62,21 @@ public class EmployeeService {
 
          employeeRepository.deleteById(id);
          return true;
+    }
+
+    public EmployeeDto updateEmployeeByIdPatch(Long id, HashMap<String, Object> updates) {
+        if(!employeeRepository.existsById(id))
+            return null;
+
+        EmployeeEntity employeeEntity=employeeRepository.findById(id).get();
+
+        updates.forEach((key,value)->{
+            Field keyToUpdated= ReflectionUtils.findField(EmployeeEntity.class,key);
+            keyToUpdated.setAccessible(true);
+            ReflectionUtils.setField(keyToUpdated,employeeEntity,value);
+        });
+
+        return modelMapper.map(employeeRepository.save(employeeEntity),EmployeeDto.class);
+
     }
 }

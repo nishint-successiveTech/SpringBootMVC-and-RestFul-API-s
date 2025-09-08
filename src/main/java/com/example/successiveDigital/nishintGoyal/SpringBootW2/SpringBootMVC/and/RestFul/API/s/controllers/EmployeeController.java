@@ -3,6 +3,8 @@ package com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.an
 import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.dtos.EmployeeDto;
 import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.services.EmployeeService;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
 import java.util.List;
 
 @RestController
@@ -40,7 +42,12 @@ public class EmployeeController {
     @DeleteMapping(path = "/delete/{id}")
     public boolean deleteEmployeeById(@PathVariable Long id){
          return employeeService.deleteEmployeeById(id);
-
     }
+
+    @PatchMapping(path = "/{id}")
+    public EmployeeDto updateEmployeeByIdPatch(@RequestBody HashMap<String,Object> updates,@PathVariable Long id){
+        return employeeService.updateEmployeeByIdPatch(id,updates);
+    }
+
 
 }
