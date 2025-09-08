@@ -10,6 +10,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EmployeeService {
@@ -29,11 +30,10 @@ public class EmployeeService {
         return modelMapper.map(saved,EmployeeDto.class);
     }
 
-    public EmployeeDto getEmployeeById(Long id) {
-        EmployeeEntity employeeEntity= employeeRepository.findById(id).orElse(null);
+    public Optional<EmployeeDto> getEmployeeById(Long id) {
+        Optional<EmployeeEntity> employeeEntity= employeeRepository.findById(id);
       //  ModelMapper mapper=new ModelMapper();
-        EmployeeDto employee=modelMapper.map(employeeEntity,EmployeeDto.class);
-        return employee;
+        return employeeEntity.map(employeeEntity1 -> modelMapper.map(employeeEntity1,EmployeeDto.class));
     }
 
     public List<EmployeeDto> getAllEmployee() {
@@ -77,6 +77,5 @@ public class EmployeeService {
         });
 
         return modelMapper.map(employeeRepository.save(employeeEntity),EmployeeDto.class);
-
     }
 }

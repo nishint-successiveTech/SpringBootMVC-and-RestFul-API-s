@@ -2,10 +2,15 @@ package com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.an
 
 import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.dtos.EmployeeDto;
 import com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.services.EmployeeService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping(path="/api/employees")
@@ -18,36 +23,47 @@ public class EmployeeController {
     }
 
     @PostMapping(path="/create")
-    public EmployeeDto createEmployeeById(@RequestBody EmployeeDto employeeDto){
+    public ResponseEntity<EmployeeDto> createEmployeeById(@RequestBody @Valid EmployeeDto employeeDto){
         EmployeeDto createEmployee=employeeService.createEmployeeById(employeeDto);
-        return  createEmployee;
+        return  new ResponseEntity<>(createEmployee,HttpStatus.CREATED);
     }
 
     @GetMapping(path="/{id}")
-    public EmployeeDto getEmployeeById(@PathVariable Long id) {
-        EmployeeDto employeeById= employeeService.getEmployeeById(id);
-        return  employeeById;
+    public ResponseEntity<EmployeeDto> getEmployeeById(@PathVariable Long id) {
+        Optional<EmployeeDto> employeeById= employeeService.getEmployeeById(id);
+
+      return employeeById.map(employeeDto -> ResponseEntity.ok(employeeDto))
+               .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping(path="/all")
-    public List<EmployeeDto> getAllEmployee(){
-        return employeeService.getAllEmployee();
+    public ResponseEntity<List<EmployeeDto>> getAllEmployee(){
+
+        return ResponseEntity.ok(employeeService.getAllEmployee());
     }
 
     @PutMapping(path="/update/{id}")
-    public EmployeeDto updateEmployeeById(@PathVariable Long id,@RequestBody EmployeeDto employeeDto){
-        return employeeService.updateEmployeeById(id,employeeDto);
+    public ResponseEntity<EmployeeDto> updateEmployeeById(@PathVariable Long id,@RequestBody EmployeeDto employeeDto){
+        EmployeeDto employee= employeeService.updateEmployeeById(id,employeeDto);
+        return ResponseEntity.ok(employee);
+
     }
 
     @DeleteMapping(path = "/delete/{id}")
-    public boolean deleteEmployeeById(@PathVariable Long id){
-         return employeeService.deleteEmployeeById(id);
+    public ResponseEntity<Boolean> deleteEmployeeById(@PathVariable Long id){
+         boolean flag= employeeService.deleteEmployeeById(id);
+         if(flag==false){
+             return ResponseEntity.notFound().build();
+         }
+         return ResponseEntity.ok(flag);
     }
 
-    @PatchMapping(path = "/{id}")
-    public EmployeeDto updateEmployeeByIdPatch(@RequestBody HashMap<String,Object> updates,@PathVariable Long id){
-        return employeeService.updateEmployeeByIdPatch(id,updates);
+    @PatchMapping(path = "patch/{id}")
+    public ResponseEntity<EmployeeDto> updateEmployeeByIdPatch(@RequestBody HashMap<String,Object> updates,@PathVariable Long id){
+        EmployeeDto employeeDto=employeeService.updateEmployeeByIdPatch(id,updates);
+        if(employeeDto==null){
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(employeeDto);
     }
-
-
 }

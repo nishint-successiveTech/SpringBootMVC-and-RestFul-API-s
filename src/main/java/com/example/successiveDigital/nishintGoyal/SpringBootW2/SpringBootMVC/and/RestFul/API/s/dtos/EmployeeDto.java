@@ -1,8 +1,19 @@
 package com.example.successiveDigital.nishintGoyal.SpringBootW2.SpringBootMVC.and.RestFul.API.s.dtos;
 
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Setter;
+
+//@Getter
+//@Setter
+//@AllArgsConstructor
+//@NoArgsConstructor
 public class EmployeeDto {
+
     private Long id;
+    @NotBlank(message = "Name cannot be blank bro")
+    @Size(min=3,max = 10,message = "Number of characters in name should me more than= 3 & less than =10")
     private String name;
     private Integer age;
     private Boolean above18;
